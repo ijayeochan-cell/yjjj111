@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#080506" />
+<meta name="description" content="악역영애는 미움을 먹고 산다 — 발테리온 왕국의 왕실 기밀 기록" />
+<title>악역영애는 미움을 먹고 산다</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --black:#070506; --black2:#0d080a; --panel:#100b0d; --wine:#531727; --wine2:#7a2036;
+  --red:#9a3345; --gold:#c9a76c; --ivory:#eee5d4; --muted:#a99ba0; --line:rgba(214,181,128,.22);
+}
+*{box-sizing:border-box} html,body{margin:0;width:100%;min-height:100%;background:var(--black);color:var(--ivory);font-family:"Noto Sans KR",sans-serif}
+body{overflow:hidden;background:radial-gradient(circle at 75% 20%,rgba(103,18,42,.20),transparent 34%),linear-gradient(135deg,#050405,#10070a 55%,#050405)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.10;background:repeating-linear-gradient(90deg,transparent 0 110px,rgba(255,255,255,.06) 111px,transparent 112px)}
+button,input{font:inherit}.app{position:relative;z-index:3;height:100svh;display:grid;grid-template-columns:220px 1fr}
+.side{border-right:1px solid var(--line);background:rgba(5,3,4,.84);backdrop-filter:blur(18px);display:flex;flex-direction:column;padding:28px 18px}
+.brand{padding:8px 12px 30px}.brand-small{color:var(--gold);font-size:.62rem;letter-spacing:.22em}.brand-name{margin-top:10px;font-size:1.08rem;font-weight:800;line-height:1.6}
+.nav{display:flex;flex-direction:column;gap:7px}.nav button{border:0;border-left:2px solid transparent;background:transparent;color:#9d9195;padding:13px 12px;text-align:left;cursor:pointer;transition:.25s}
+.nav button:hover,.nav button.active{color:#fff4df;border-left-color:var(--gold);background:linear-gradient(90deg,rgba(126,39,57,.24),transparent)}.nav-number{color:#76535b;margin-right:8px;font-size:.68rem}.side-bottom{margin-top:auto;padding:16px 12px 0;color:#71656a;font-size:.6rem;line-height:1.8}
+.viewport{position:relative;height:100svh;overflow:hidden}.panel{position:absolute;inset:0;overflow:auto;padding:clamp(30px,6vw,80px);opacity:0;visibility:hidden;transform:translateY(14px);transition:.42s ease;scrollbar-width:thin;scrollbar-color:#5f2534 transparent}.panel.active{opacity:1;visibility:visible;transform:none}.panel-inner{width:min(1120px,100%);margin:auto}
+.hero{min-height:calc(100svh - 140px);display:grid;place-items:center}.hero-box{text-align:center;width:min(820px,100%)}.rose-mark{width:72px;height:72px;margin:0 auto 30px;border:1px solid rgba(201,167,108,.5);transform:rotate(45deg);display:grid;place-items:center;box-shadow:0 0 50px rgba(113,30,49,.25)}.rose-mark::after{content:"✦";transform:rotate(-45deg);color:var(--gold);font-size:1.5rem}.kicker{color:var(--gold);letter-spacing:.28em;font-size:.67rem}h1{margin:20px 0;font-size:clamp(2.2rem,6vw,5rem);line-height:1.18;font-weight:800;text-shadow:0 12px 45px rgba(0,0,0,.8)}.hero-copy{color:#cfc3c2;line-height:2;font-size:clamp(.9rem,1.6vw,1.05rem)}.hero-quote{margin:38px auto 0;padding:20px 30px;width:min(620px,100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:#e9d9bd;font-size:1.05rem}
+.section-title{margin-bottom:38px}.section-title small{color:var(--gold);letter-spacing:.25em}.section-title h2{margin:10px 0;font-size:clamp(1.8rem,4vw,3rem)}.world-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.lore-card{min-height:260px;padding:28px;border:1px solid var(--line);background:radial-gradient(circle at 100% 0,rgba(127,40,61,.15),transparent 40%),rgba(14,9,11,.74);position:relative}.lore-no{color:#71404c;font-size:3rem;font-weight:800;position:absolute;right:18px;top:12px;opacity:.35}.lore-card h3{color:#e6c899;margin-top:50px}.lore-card p{color:#b7aaad;line-height:1.9;font-size:.88rem}.hate-monitor{margin-top:30px;border:1px solid var(--line);padding:24px;background:#070506aa}.monitor-head{display:flex;justify-content:space-between;gap:20px;color:#b59e84;font-size:.7rem;letter-spacing:.12em}.meter{height:9px;margin-top:15px;background:#231519;overflow:hidden}.meter>div{width:73%;height:100%;background:linear-gradient(90deg,#44101e,#ad4355,#d2aa69);box-shadow:0 0 18px #813044}
+.character-layout{display:grid;grid-template-columns:260px 1fr;gap:28px}.character-list{border:1px solid var(--line);background:#090607b8;max-height:620px;overflow:auto}.character-button{display:block;width:100%;padding:15px 18px;text-align:left;border:0;border-bottom:1px solid rgba(201,167,108,.11);background:transparent;color:#9c9094;cursor:pointer}.character-button:hover,.character-button.active{color:#f4e4c9;background:linear-gradient(90deg,#48131f88,transparent)}.character-view{min-height:570px;border:1px solid var(--line);display:grid;grid-template-columns:minmax(260px,42%) 1fr;background:#0b0709cc;overflow:hidden}.cg-box{position:relative;min-height:570px;background:radial-gradient(circle,#411822 0,transparent 55%),linear-gradient(150deg,#180c10,#080506)}.cg-box img{width:100%;height:100%;object-fit:cover;object-position:center top;position:absolute;inset:0}.cg-placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#745f64;text-align:center;font-size:.75rem;letter-spacing:.1em}.character-info{padding:clamp(28px,5vw,58px);display:flex;flex-direction:column;justify-content:center}.char-role{color:var(--gold);font-size:.7rem;letter-spacing:.2em}.char-name{font-size:clamp(2rem,4vw,3.6rem);margin:12px 0 8px}.char-meta{color:#887b7f;font-size:.8rem}.char-description{margin-top:30px;color:#c6b8b9;line-height:2;white-space:pre-line}.char-quote{margin-top:32px;padding-left:20px;border-left:2px solid var(--wine);color:#dbc8c5;font-style:italic;line-height:1.8}
+.archive-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.archive{padding:28px;border:1px solid var(--line);background:#0c0809c9;position:relative}.archive::before{content:"CONFIDENTIAL";position:absolute;top:15px;right:17px;color:#7c2739;border:1px solid #5f1c2b;padding:5px 8px;font:700 .68rem "Noto Sans KR";letter-spacing:.15em;transform:rotate(-4deg)}.archive h3{color:#dfc391;margin-top:24px}.archive p{color:#aa9da0;line-height:1.9;font-size:.86rem}
+.music{position:fixed;z-index:30;right:22px;bottom:22px;display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);background:rgba(6,4,5,.9);backdrop-filter:blur(15px);box-shadow:0 16px 55px rgba(0,0,0,.45)}.music button{width:38px;height:38px;border:1px solid #4c363b;color:#e6d6bf;background:#140c0e;cursor:pointer}.music input{width:90px;accent-color:#94354a}.music-title{width:128px;font-family:"Noto Sans KR",sans-serif;font-size:.58rem;color:#89797d;line-height:1.5}
+.sound-gate{position:fixed;z-index:99999;inset:0;background:rgba(4,2,3,.94);backdrop-filter:blur(16px);display:none;place-items:center;padding:20px;pointer-events:auto}.sound-gate.show{display:grid}.gate-card{position:relative;z-index:100000;width:min(430px,100%);padding:42px;text-align:center;border:1px solid var(--line);background:#0d080a;box-shadow:0 30px 100px rgba(0,0,0,.65)}.gate-card h3{color:#ebd1a3}.gate-card p{color:#9b8d91;line-height:1.8;font-size:.83rem}.gate-card button{position:relative;z-index:100001;margin-top:14px;padding:14px 28px;border:1px solid #8e634b;background:#35111c;color:#fff0d6;cursor:pointer;pointer-events:auto}.gate-skip{display:block;margin:12px auto 0!important;background:transparent!important;border-color:transparent!important;color:#84777b!important;font-size:.75rem!important}
+
+/* READABILITY OVERRIDES */
+html{font-size:17px} body{line-height:1.75;letter-spacing:-.015em}
+.brand-small{font-size:.72rem;font-weight:700}.brand-name{font-size:1.22rem;line-height:1.65;letter-spacing:-.03em}
+.nav button{font-size:.94rem;font-weight:600;line-height:1.5}.nav-number{font-size:.76rem}.side-bottom{font-size:.7rem}
+.kicker{font-size:.76rem;font-weight:700}.hero-copy{font-size:clamp(1rem,1.7vw,1.16rem);line-height:2.05}.hero-quote{font-size:1.12rem;line-height:1.9;font-weight:500}
+h1{font-family:"Noto Sans KR",sans-serif;font-weight:900;letter-spacing:-.055em;line-height:1.2}
+.section-title small{font-size:.78rem;font-weight:700}.section-title h2{font-size:clamp(2rem,4vw,3.25rem);font-weight:800;letter-spacing:-.04em}
+.lore-card h3{font-size:1.28rem}.lore-card p{font-size:1rem;line-height:1.95}.monitor-head{font-size:.76rem}
+.character-button{font-size:.96rem;font-weight:600;line-height:1.5}.char-role{font-size:.8rem;font-weight:700}.char-name{font-size:clamp(2.1rem,4vw,3.7rem);font-weight:800;letter-spacing:-.045em}.char-meta{font-size:.92rem}.char-description{font-size:1rem;line-height:2}.char-quote{font-size:1rem;line-height:1.9}
+.archive h3{font-size:1.22rem}.archive p{font-size:.98rem;line-height:1.95}.archive::before{font-size:.68rem}
+.music button{font-size:1rem}.music-title{font-size:.68rem}.gate-card h3{font-size:1.25rem}.gate-card p{font-size:.94rem}.gate-card button{font-size:.95rem;font-weight:700}
+@media(max-width:850px){html{font-size:16px}body{overflow:auto}.nav button{font-size:.82rem}.character-button{font-size:.9rem}.char-description,.archive p,.lore-card p{font-size:.96rem}.hero-copy{font-size:1rem}.app{display:block;height:auto}.side{position:fixed;z-index:25;left:0;right:0;bottom:0;height:auto;border:0;border-top:1px solid var(--line);padding:7px}.brand,.side-bottom{display:none}.nav{flex-direction:row;overflow:auto;justify-content:space-around}.nav button{flex:0 0 auto;padding:10px 11px;font-size:.7rem;border-left:0;border-bottom:2px solid transparent}.nav button.active{border-left:0;border-bottom-color:var(--gold)}.nav-number{display:none}.viewport{min-height:100svh}.panel{padding:35px 16px 120px}.world-grid{grid-template-columns:1fr}.character-layout{grid-template-columns:1fr}.character-list{display:flex;overflow:auto;max-height:none}.character-button{flex:0 0 150px;text-align:center;border-right:1px solid rgba(201,167,108,.11)}.character-view{grid-template-columns:1fr}.cg-box{min-height:430px}.archive-layout{grid-template-columns:1fr}.music{right:12px;bottom:72px}.music-title{display:none}}
+</style>
+</head>
+<body>
+<audio id="bgm" loop preload="auto" playsinline></audio>
+<div class="app">
+<aside class="side">
+  <div class="brand"><div class="brand-small">THE VESSEL OF HATRED</div><div class="brand-name">악역영애는<br>미움을 먹고 산다</div></div>
+  <nav class="nav">
+    <button class="active" data-panel="home"><span class="nav-number">00</span>INTRO</button>
+    <button data-panel="world"><span class="nav-number">01</span>WORLD</button>
+    <button data-panel="characters"><span class="nav-number">02</span>PEOPLE</button>
+    <button data-panel="archive"><span class="nav-number">03</span>ARCHIVE</button>
+  </nav>
+  <div class="side-bottom">VALTERION ROYAL ARCHIVE<br>ACCESS LEVEL : BLACK</div>
+</aside>
+<main class="viewport">
+<section class="panel active" id="home"><div class="panel-inner hero"><div class="hero-box">
+  <div class="rose-mark"></div><div class="kicker">THE VILLAINESS MUST BE HATED</div>
+  <h1>악역영애는<br>미움을 먹고 산다</h1>
+  <p class="hero-copy">발테리온 왕국에는 한 가지 오래된 비밀이 있다.<br>사람들의 증오가 재앙이 되기 전에,<br>그 모든 미움을 대신 삼키는 한 사람이 존재한다.</p>
+  <div class="hero-quote">“모두에게 미움받는 것이,<br>왕국을 지키는 가장 오래된 방법이었다.”</div>
+</div></div></section>
+<section class="panel" id="world"><div class="panel-inner">
+  <div class="section-title"><small>WORLD / SYSTEM</small><h2>미움으로 유지되는 평화</h2></div>
+  <div class="world-grid">
+    <article class="lore-card"><div class="lore-no">01</div><h3>악의 惡意</h3><p>원망, 질투, 공포와 증오는 사라지지 않는다. 축적된 감정은 마력 찌꺼기인 ‘악의’가 되어 역병과 흉작, 마물과 집단 광기로 모습을 드러낸다.</p></article>
+    <article class="lore-card"><div class="lore-no">02</div><h3>악역영애</h3><p>왕실과 교회가 만들어낸 악의 수용체. 세상의 증오를 자신에게 집중시키고 흡수함으로써 왕국 전체에 발생할 재앙을 억제한다.</p></article>
+    <article class="lore-card"><div class="lore-no">03</div><h3>평화의 가격</h3><p>악역영애가 미움받을수록 왕국은 평온해진다. 반대로 그녀가 이해받고 사랑받기 시작하면 갈 곳을 잃은 악의는 다시 세상으로 흘러간다.</p></article>
+  </div>
+  <div class="hate-monitor"><div class="monitor-head"><span>ROYAL MALICE OBSERVATION SYSTEM</span><span>STABILITY : WARNING</span></div><div class="meter"><div></div></div></div>
+</div></section>
+<section class="panel" id="characters"><div class="panel-inner">
+  <div class="section-title"><small>CHARACTER ARCHIVE</small><h2>악녀를 둘러싼 사람들</h2></div>
+  <div class="character-layout"><div class="character-list" id="characterList"></div><div class="character-view">
+    <div class="cg-box"><img id="charImage" alt="" /><div class="cg-placeholder" id="cgPlaceholder">CHARACTER CG</div></div>
+    <div class="character-info"><div class="char-role" id="charRole"></div><div class="char-name" id="charName"></div><div class="char-meta" id="charMeta"></div><div class="char-description" id="charDescription"></div><div class="char-quote" id="charQuote"></div></div>
+  </div></div>
+</div></section>
+<section class="panel" id="archive"><div class="panel-inner">
+  <div class="section-title"><small>ROYAL SECRET ARCHIVE</small><h2>왕실 기밀 기록</h2></div>
+  <div class="archive-layout">
+    <article class="archive"><h3>제9대 악의 수용체</h3><p>현 세대의 악역영애. 왕실 공식 기록에서는 수많은 추문의 중심이며 민중에게 가장 증오받는 귀족으로 분류되어 있다.</p></article>
+    <article class="archive"><h3>수용 의식</h3><p>대중의 악의를 특정 인간에게 연결하는 고대 의식. 수용체가 유지되는 동안 왕국 전체의 악의 농도는 안정 범위에 머문다.</p></article>
+    <article class="archive"><h3>제8대 / 에블린 로젠하르트</h3><p>공식 기록상 반역죄로 처형. 그러나 처형 기록과 시신 인계 문서 사이에 확인되지 않은 공백이 존재한다.</p></article>
+    <article class="archive"><h3>CLASSIFIED / 대체안</h3><p>수용체 없이 악의를 분산시킬 가능성에 관한 연구 기록이 존재하나 교회와 왕실의 명령으로 대부분 봉인되었다.</p></article>
+  </div>
+</div></section>
+</main></div>
+<div class="music"><button id="playBtn" aria-label="BGM 재생">▶</button><button id="muteBtn" aria-label="음소거">♪</button><input id="volume" type="range" min="0" max="1" step=".01" value=".35" /><div class="music-title">BGM<br>황실 서재</div></div>
+<div class="sound-gate" id="soundGate"><div class="gate-card"><h3>왕실 기록에 접근합니다.</h3><p>이 기록에는 배경음악이 포함되어 있습니다.<br>브라우저 정책상 첫 방문에는 한 번의 입력이 필요할 수 있습니다.</p><button id="enterBtn">BGM과 함께 입장</button><button id="skipBtn" class="gate-skip">무음으로 입장</button></div></div>
+<script>
+const characters=[
+{name:"루시안 발테리온",role:"CROWN PRINCE / 왕태자",meta:"28세 · 남성",image:"https://itimg.kr/3600/yj1/CG/A/11.webp",desc:`냉철하고 계산적인 발테리온의 왕태자.\n{user}를 반드시 살아 있게 유지해야 하는 국가의 핵심이자, 계속 미움받게 만들어야 하는 존재로 바라본다.`,quote:"“오늘은 조금 더 미움받아 주셔야겠습니다.”"},
+{name:"세라피나 아벨",role:"SAINT / 성녀",meta:"22세 · 여성",image:"https://itimg.kr/3600/yj1/CG/B/10.webp",desc:`온화하면서도 신념 앞에서는 좀처럼 물러서지 않는 성녀.\n한 사람의 희생으로 유지되는 평화를 정의라고 인정하지 않는다.`,quote:"“저는 그분을 용서하지 않겠습니다. 제게 죄를 지은 적이 없으니까요.”"},
+{name:"카시안 베르크",role:"BLACK KNIGHT / 흑장기사단 부단장",meta:"27세 · 남성",image:"https://itimg.kr/3600/yj1/CG/C/10.webp",desc:`과묵하고 엄격한 기사. {user}에게 개인적인 원한을 품고 있지만 동시에 보호와 처형이라는 두 명령을 받았다.`,quote:"“죽게 둘 생각은 없습니다. 용서했다는 뜻도 아니고요.”"},
+{name:"리제트 마레",role:"PERSONAL MAID / 전속 메이드",meta:"24세 · 여성",image:"https://itimg.kr/3600/yj1/CG/D/12.webp",desc:`현실적이고 무심하며 쉽게 놀라지 않는 전속 메이드.\n어느 순간부터 왕국의 안전보다 {user} 한 사람의 생존을 더 중요하게 여기기 시작했다.`,quote:"“쓰러지실 거라면 침대에서 쓰러지세요.”"},
+{name:"엘리어스 모르겐",role:"ROYAL ALCHEMIST / 왕실 연금의사",meta:"31세 · 남성",image:"https://itimg.kr/3600/yj1/CG/E/01.webp",desc:`악의 수용체를 치료하고 연구하는 왕실 연금의사.\n{user}는 그의 환자이면서 동시에 역사상 가장 중요한 연구 대상이다.`,quote:"“살아 계신 것이 의학적으로는 꽤 무례한 결과군요.”"},
+{name:"비비안 라크루아",role:"MARQUIS LADY / 후작영애",meta:"24세 · 여성",image:"https://itimg.kr/3600/yj1/CG/F/01.webp",desc:`사교계의 소문을 다루는 데 천부적인 감각을 지닌 후작영애. 공식적으로는 {user}의 가장 유명한 숙적이다.`,quote:"“경쟁자가 죽어버리면 사교계가 너무 지루해지잖아요?”"},
+{name:"노엘 그레이",role:"JOURNALIST / 기자",meta:"26세 · 남성",image:"https://itimg.kr/3600/yj1/CG/G/11.webp",desc:`평민 출신 기자이자 반귀족 논설가. {user}가 자신의 고향을 망가뜨렸다고 믿지만, 조사할수록 기록의 모순을 발견한다.`,quote:"“진실을 말씀하십시오. 판단은 그 뒤에 하겠습니다.”"},
+{name:"이사도르 벨로크",role:"ARCHBISHOP / 대주교",meta:"45세 · 남성",image:"https://itimg.kr/3600/yj1/CG/H/06.webp",desc:`수용 의식을 관리하는 대주교. {user}의 고통을 진심으로 안타까워하지만, 그 희생이 신성한 질서라고 믿는다.`,quote:"“공녀님의 희생을 헛되이 끝나게 둘 수는 없습니다.”"},
+{name:"에블린 로젠하르트",role:"8TH VILLAINESS / 제8대 악역영애",meta:"28세 · 여성",image:"https://itimg.kr/3600/yj1/CG/I/01.webp",desc:`{user} 이전 세대의 악의 수용체. 공식적으로는 반역죄로 처형되었다. 누구보다 {user}를 이해하지만 가장 위험한 선택을 권할 수도 있다.`,quote:"“왕국을 버린다고 해서 당신이 악인이 되는 건 아니에요.”"}
+];
+const panelButtons=document.querySelectorAll('.nav button'),panels=document.querySelectorAll('.panel');
+panelButtons.forEach(btn=>btn.addEventListener('click',()=>{panelButtons.forEach(b=>b.classList.remove('active'));panels.forEach(p=>p.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.panel).classList.add('active')}));
+const list=document.getElementById('characterList'),img=document.getElementById('charImage'),placeholder=document.getElementById('cgPlaceholder');
+function loadCharacter(index){const c=characters[index];document.querySelectorAll('.character-button').forEach((b,i)=>b.classList.toggle('active',i===index));document.getElementById('charRole').textContent=c.role;document.getElementById('charName').textContent=c.name;document.getElementById('charMeta').textContent=c.meta;document.getElementById('charDescription').textContent=c.desc;document.getElementById('charQuote').textContent=c.quote;img.style.display='block';placeholder.style.display='none';img.src=c.image;img.alt=c.name;img.onerror=()=>{img.style.display='none';placeholder.style.display='grid';placeholder.textContent=c.name+' 이미지 로드 실패';}}
+characters.forEach((c,i)=>{const btn=document.createElement('button');btn.className='character-button';btn.textContent=c.name;btn.addEventListener('click',()=>loadCharacter(i));list.appendChild(btn)});loadCharacter(0);
+const bgm=document.getElementById('bgm'),playBtn=document.getElementById('playBtn'),muteBtn=document.getElementById('muteBtn'),volume=document.getElementById('volume'),gate=document.getElementById('soundGate'),enterBtn=document.getElementById('enterBtn'),skipBtn=document.getElementById('skipBtn');
+
+const BGM_SOURCES=[
+  'https://raw.githubusercontent.com/ijayeochan-cell/crak-jayeo/refs/heads/main/%ED%99%A9%EC%8B%A4%20%EC%84%9C%EC%9E%AC.mp3',
+  'https://github.com/ijayeochan-cell/crak-jayeo/raw/refs/heads/main/%ED%99%A9%EC%8B%A4%20%EC%84%9C%EC%9E%AC.mp3'
+];
+let bgmSourceIndex=0;
+bgm.volume=.42;
+
+function setBgmSource(index){
+  bgmSourceIndex=index;
+  bgm.src=BGM_SOURCES[index];
+  bgm.load();
+}
+function syncMusic(){
+  playBtn.textContent=bgm.paused?'▶':'Ⅱ';
+  muteBtn.textContent=bgm.muted?'×':'♪';
+}
+function waitUntilPlayable(timeout=4500){
+  return new Promise((resolve,reject)=>{
+    if(bgm.readyState>=2){resolve();return;}
+    const timer=setTimeout(()=>done(false),timeout);
+    const ok=()=>done(true),bad=()=>done(false);
+    function done(success){clearTimeout(timer);bgm.removeEventListener('canplay',ok);bgm.removeEventListener('loadeddata',ok);bgm.removeEventListener('error',bad);success?resolve():reject(new Error('BGM load failed'));}
+    bgm.addEventListener('canplay',ok,{once:true});
+    bgm.addEventListener('loadeddata',ok,{once:true});
+    bgm.addEventListener('error',bad,{once:true});
+  });
+}
+async function playBgm(){
+  for(let i=0;i<BGM_SOURCES.length;i++){
+    const idx=(bgmSourceIndex+i)%BGM_SOURCES.length;
+    if(bgm.src!==BGM_SOURCES[idx]) setBgmSource(idx);
+    try{
+      await waitUntilPlayable();
+      await bgm.play();
+      syncMusic();
+      return true;
+    }catch(err){
+      console.warn('BGM source failed:',BGM_SOURCES[idx],err);
+    }
+  }
+  syncMusic();
+  return false;
+}
+
+setBgmSource(0);
+
+/* 자동재생을 먼저 시도하고, 브라우저가 막으면 입장창을 띄운다. */
+window.addEventListener('load',async()=>{
+  try{
+    await bgm.play();
+    syncMusic();
+  }catch(err){
+    gate.classList.add('show');
+    syncMusic();
+  }
+});
+
+/* 사용자 클릭은 브라우저의 오디오 재생 허용 제스처로 사용한다. */
+enterBtn.addEventListener('click',async()=>{
+  enterBtn.disabled=true;
+  enterBtn.textContent='BGM 연결 중…';
+  const ok=await playBgm();
+  gate.classList.remove('show');
+  enterBtn.disabled=false;
+  enterBtn.textContent='BGM과 함께 입장';
+  if(!ok){
+    console.warn('두 BGM 주소 모두 재생하지 못했습니다. 우측 하단 재생 버튼으로 다시 시도할 수 있습니다.');
+  }
+});
+
+skipBtn.addEventListener('click',()=>{gate.classList.remove('show');bgm.pause();syncMusic()});
+playBtn.addEventListener('click',async()=>{if(bgm.paused)await playBgm();else{bgm.pause();syncMusic()}});
+muteBtn.addEventListener('click',()=>{bgm.muted=!bgm.muted;syncMusic()});
+volume.addEventListener('input',()=>{bgm.volume=Number(volume.value);if(bgm.volume>0)bgm.muted=false;syncMusic()});
+bgm.addEventListener('play',syncMusic);bgm.addEventListener('pause',syncMusic);bgm.addEventListener('volumechange',syncMusic);
+</script>
+</body>
+</html>
